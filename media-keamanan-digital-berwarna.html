@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Media Interaktif Keamanan Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#14323a;--mute:#4f6a70;--line:#cfdcdc;--brand:#0e6b73;--soft:#dff1f0;--ok:#1b7a43;--oksoft:#e0f3e7;--bad:#b3261e;--badsoft:#fbe5e3;--warn:#8a5a00;--warnsoft:#fdf0d2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f22;--card:#172b2f;--ink:#e6f0f0;--mute:#9bb5b8;--line:#2b4448;--brand:#5cc8cf;--soft:#17383c;--ok:#6fd199;--oksoft:#163325;--bad:#ff8f87;--badsoft:#3a1d1b;--warn:#f0c15a;--warnsoft:#3a2f12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1f22;--card:#172b2f;--ink:#e6f0f0;--mute:#9bb5b8;--line:#2b4448;--brand:#5cc8cf;--soft:#17383c;--ok:#6fd199;--oksoft:#163325;--bad:#ff8f87;--badsoft:#3a1d1b;--warn:#f0c15a;--warnsoft:#3a2f12;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.3rem;margin:18px 0 4px}
+h3{font-size:1.05rem;margin:0}
+p{margin:6px 0}
+.mute{color:var(--mute);font-size:.94rem}
+nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;overflow-x:auto;margin-top:12px}
+nav button{flex:1 0 auto;font:inherit;font-weight:700;padding:9px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+section.tab{display:none}section.tab.on{display:block}
+button:focus-visible,input:focus{outline:3px solid var(--brand);outline-offset:1px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.acc{width:100%;text-align:left;font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:0}
+.acc span.t{font-weight:700;font-size:1.05rem}
+.body{display:none;margin-top:8px}.open .body{display:block}
+.body dt{font-weight:700;margin-top:8px}.body dd{margin:0}
+input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--bad);transition:width .25s,background .25s}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.b{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}
+.b.on{background:var(--brand);color:var(--bg)}
+.b.main{background:var(--brand);color:var(--bg)}
+.fb{display:none;margin-top:8px;padding:9px 12px;border-radius:8px;font-size:.95rem}
+.fb.show{display:block}.fb.ok{background:var(--oksoft);border:1.5px solid var(--ok)}.fb.no{background:var(--badsoft);border:1.5px solid var(--bad)}.fb.w{background:var(--warnsoft);border:1.5px solid var(--warn)}
+.sw{display:flex;gap:10px;align-items:center;margin:8px 0}
+.sw button{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--brand);color:var(--bg)}
+.flow{display:grid;gap:8px;margin:10px 0}
+.step{padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)}
+.step.hit{border-color:var(--brand);background:var(--soft)}.step.stop{border-color:var(--bad);background:var(--badsoft)}.step.pass{border-color:var(--ok);background:var(--oksoft)}
+.score{font-weight:700;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+:root{--a:#0b2a5b;--b:#1456a8;--c:#0369a1;--d:#1d4ed8;--e:#075985}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--a:#a5d8ff;--b:#8ec5ff;--c:#7dd3fc;--d:#a9c1ff;--e:#93e0ff}}
+:root[data-theme="dark"]{--a:#a5d8ff;--b:#8ec5ff;--c:#7dd3fc;--d:#a9c1ff;--e:#93e0ff}
+body{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 16%,var(--bg)),color-mix(in srgb,var(--b) 14%,var(--bg)) 40%,color-mix(in srgb,var(--d) 16%,var(--bg)) 70%,color-mix(in srgb,var(--e) 14%,var(--bg))) fixed var(--bg)}
+.hero{background:linear-gradient(120deg,#0b1f4d,#14448a,#0b2a5b,#1d5fa8);background-size:300% 300%;animation:flow 12s ease infinite;color:#fff;border-radius:18px;padding:18px}
+.hero .mute{color:#fff}
+.icons{display:flex;justify-content:space-around;font-size:2.4rem;margin-bottom:8px}
+.ic{display:inline-block;animation:float 2.4s ease-in-out infinite}
+nav{background:var(--card);border-radius:12px;padding:6px}
+[data-t=a],#a{--brand:var(--a)}[data-t=b],#b{--brand:var(--b)}[data-t=c],#c{--brand:var(--c)}[data-t=d],#d{--brand:var(--d)}[data-t=e],#e{--brand:var(--e)}
+nav button{border-color:var(--brand);color:var(--brand)}
+nav button[aria-selected=true] .ic{animation:wiggle 1s ease-in-out infinite}
+nav .ic{margin-right:6px}
+section{--soft:color-mix(in srgb,var(--brand) 18%,var(--card))}
+section h2{color:var(--brand)}
+section .card{border-color:var(--brand);border-left-width:8px;background:color-mix(in srgb,var(--brand) 7%,var(--card))}
+#a .card:nth-of-type(3),#qz .card:nth-child(5n+1){--brand:var(--a)}
+#a .card:nth-of-type(4),#qz .card:nth-child(5n+2){--brand:var(--b)}
+#a .card:nth-of-type(5),#qz .card:nth-child(5n+3){--brand:var(--c)}
+#a .card:nth-of-type(6),#qz .card:nth-child(5n+4){--brand:var(--d)}
+#qz .card:nth-child(5n){--brand:var(--e)}
+.big{font-size:1.7rem;margin-right:10px;vertical-align:middle}
+.step::before{display:inline-block;margin-right:8px;font-size:1.4rem;animation:float 2s ease-in-out infinite}
+#s1::before{content:"🕵️"}#s2::before{content:"💻"}#s3::before{content:"🛡️"}
+.fb.show{animation:pop .4s ease}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes wiggle{25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@keyframes flow{50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+:root{--bg:#eaf6ff;--card:#fff;--ink:#0b1f4d;--mute:#3d5580;--line:#b9dcf5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08142f;--card:#10224a;--ink:#eaf4ff;--mute:#a9c4e6;--line:#2a4576}}
+:root[data-theme="dark"]{--bg:#08142f;--card:#10224a;--ink:#eaf4ff;--mute:#a9c4e6;--line:#2a4576}
+.cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;background:linear-gradient(170deg,#0b1f4d 0%,#14448a 55%,#8fd0ff 130%);color:#fff}
+.cover h1{font-size:clamp(2.6rem,11vw,5rem);line-height:1.1;margin:20px 0 12px;max-width:12ch}
+.cover p{font-size:1.15rem;color:#cfe9ff;margin:0 0 28px}
+.cover .icons{font-size:3rem;gap:22px;flex-wrap:wrap}
+.cover button{font:inherit;font-weight:700;font-size:1.25rem;padding:14px 36px;border:0;border-radius:999px;background:#bfe5ff;color:#0b1f4d;cursor:pointer}
+.cover button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="cover" id="cover">
+<div class="icons" aria-hidden="true"><span class="ic">🛡️</span><span class="ic" style="animation-delay:.4s">🔒</span><span class="ic" style="animation-delay:.8s">💻</span><span class="ic" style="animation-delay:1.2s">🔑</span></div>
+<h1>Jelajah Keamanan Digital</h1>
+<p>Media pembelajaran interaktif Informatika kelas X</p>
+<button id="start">Mulai belajar 🚀</button>
+</main>
+<div class="wrap" id="isi" hidden>
+<h1>Jelajah Keamanan Digital</h1>
+<p class="mute">Media pembelajaran interaktif · Informatika kelas X. Coba semua kegiatan, lalu uji pemahamanmu di kuis. Tidak ada data yang dikirim atau disimpan.</p>
+
+<nav role="tablist" aria-label="Kegiatan">
+  <button role="tab" aria-selected="true" data-t="a">Ancaman</button>
+  <button role="tab" aria-selected="false" data-t="b">Uji sandi</button>
+  <button role="tab" aria-selected="false" data-t="c">Pilah data</button>
+  <button role="tab" aria-selected="false" data-t="d">Cara kerja 2FA</button>
+  <button role="tab" aria-selected="false" data-t="e">Kuis</button>
+</nav>
+
+<!-- A -->
+<section class="tab on" id="a">
+  <h2>Apa itu keamanan digital?</h2>
+  <div class="card">
+    <p><strong>Keamanan digital</strong> adalah upaya melindungi perangkat, akun, jaringan, dan data pribadi dari akses tanpa izin, pencurian, kerusakan, atau penyalahgunaan saat menggunakan teknologi dan internet.</p>
+    <p>Tujuannya agar informasi pribadi tetap aman, akun tidak mudah diambil alih, dan kita dapat menggunakan teknologi dengan nyaman serta bertanggung jawab.</p>
+    <h3>Contoh cara menjaga keamanan digital</h3>
+    <ul>
+      <li>Menggunakan kata sandi yang kuat dan berbeda untuk setiap akun.</li>
+      <li>Mengaktifkan autentikasi dua faktor (2FA).</li>
+      <li>Memeriksa tautan dan pengirim sebelum mengeklik.</li>
+      <li>Tidak membagikan kata sandi, OTP, atau data pribadi sembarangan.</li>
+      <li>Memperbarui perangkat dan aplikasi secara berkala.</li>
+    </ul>
+  </div>
+  <h2>Kenali empat ancaman utama</h2>
+  <p class="mute">Setelah memahami pengertian keamanan digital, ketuk tiap kartu untuk mempelajari contoh ancaman dan cara mencegahnya.</p>
+  <div class="card"><button class="acc" aria-expanded="false"><span class="t">Phishing</span><span>+</span></button>
+    <dl class="body"><dt>Cara kerja</dt><dd>Pelaku menyamar sebagai lembaga tepercaya lewat pesan, e-mail, atau situs palsu agar kamu memberikan data atau login.</dd>
+    <dt>Tanda-tanda</dt><dd>Alamat pengirim atau situs janggal, bahasa mendesak, ancaman blokir, meminta OTP atau kata sandi.</dd>
+    <dt>Pencegahan</dt><dd>Jangan klik tautan sembarangan. Buka aplikasi atau situs resmi sendiri, lalu periksa informasinya.</dd></dl></div>
+  <div class="card"><button class="acc" aria-expanded="false"><span class="t">Malware</span><span>+</span></button>
+    <dl class="body"><dt>Cara kerja</dt><dd>Perangkat lunak berbahaya (virus, trojan, ransomware, spyware) yang masuk lewat unduhan atau lampiran, lalu merusak atau mencuri data.</dd>
+    <dt>Tanda-tanda</dt><dd>Perangkat tiba-tiba lambat, iklan muncul terus, aplikasi asing terpasang, file terkunci.</dd>
+    <dt>Pencegahan</dt><dd>Pasang aplikasi dari toko resmi, hindari perangkat lunak bajakan, perbarui sistem, dan cadangkan data penting.</dd></dl></div>
+  <div class="card"><button class="acc" aria-expanded="false"><span class="t">Rekayasa sosial</span><span>+</span></button>
+    <dl class="body"><dt>Cara kerja</dt><dd>Pelaku memanipulasi psikologi korban, misalnya berpura-pura jadi keluarga, guru, atau petugas, agar korban menuruti permintaannya.</dd>
+    <dt>Tanda-tanda</dt><dd>Menekan agar cepat bertindak, meminta uang atau kerahasiaan, memakai nomor atau akun baru.</dd>
+    <dt>Pencegahan</dt><dd>Berhenti sejenak, verifikasi lewat jalur lain yang sudah kamu kenal, dan ceritakan ke orang dewasa tepercaya.</dd></dl></div>
+  <div class="card"><button class="acc" aria-expanded="false"><span class="t">Pencurian akun</span><span>+</span></button>
+    <dl class="body"><dt>Cara kerja</dt><dd>Pelaku menebak atau mencuri kata sandi, lalu mengambil alih akun untuk menipu kontakmu atau menyalahgunakan datamu.</dd>
+    <dt>Tanda-tanda</dt><dd>Notifikasi login dari perangkat atau lokasi asing, pesan terkirim yang tidak kamu tulis, kata sandi tiba-tiba tidak berlaku.</dd>
+    <dt>Pencegahan</dt><dd>Gunakan sandi panjang yang unik di tiap akun, aktifkan 2FA, dan jangan bagikan OTP.</dd></dl></div>
+</section>
+
+<!-- B -->
+<section class="tab" id="b">
+  <h2>Uji kekuatan kata sandi</h2>
+  <p class="mute">Pemeriksaan ini berjalan di perangkatmu saja. Tetap jangan mengetik kata sandi aslimu. Ketik contoh yang mirip pola sandimu.</p>
+  <div class="card">
+    <label for="pw"><strong>Ketik contoh kata sandi</strong></label>
+    <input type="text" id="pw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="misalnya: kucing123">
+    <div class="bar" aria-hidden="true"><i id="pwb"></i></div>
+    <div class="score" id="pwl" aria-live="polite">Belum ada isian.</div>
+    <p class="mute" id="pwt"></p>
+  </div>
+  <div class="card">
+    <h3>Coba bandingkan</h3>
+    <div class="row">
+      <button class="b" data-s="12345678">12345678</button>
+      <button class="b" data-s="andi2009">andi2009</button>
+      <button class="b" data-s="Kopi-Susu-Senja-Bandung">Kopi-Susu-Senja-Bandung</button>
+    </div>
+    <p class="mute">Kalimat sandi (beberapa kata acak yang mudah kamu ingat) biasanya lebih kuat dan lebih mudah diingat daripada satu kata dengan simbol tambahan.</p>
+  </div>
+</section>
+
+<!-- C -->
+<section class="tab" id="c">
+  <h2>Pilah data pribadi</h2>
+  <p class="mute">Untuk tiap data, pilih seberapa aman membagikannya di ruang digital.</p>
+  <div id="dl"></div>
+  <div class="score" id="ds" aria-live="polite"></div>
+</section>
+
+<!-- D -->
+<section class="tab" id="d">
+  <h2>Apa itu autentikasi dua faktor (2FA)?</h2>
+  <div class="card">
+    <p><strong>2FA (Two-Factor Authentication)</strong> adalah fitur keamanan yang meminta dua bukti untuk memastikan bahwa orang yang masuk ke akun benar-benar pemiliknya.</p>
+    <p>Biasanya, bukti pertama adalah <strong>kata sandi</strong> yang kamu ketahui. Bukti kedua adalah hal lain yang kamu miliki atau bagian dari dirimu, misalnya kode dari aplikasi autentikator, kode SMS, atau sidik jari.</p>
+    <p class="mute">Contoh: setelah memasukkan kata sandi, aplikasi meminta kode tambahan yang hanya bisa diakses melalui perangkat pemilik akun.</p>
+  </div>
+  <p class="mute">Pilih kondisi 2FA di bawah ini, lalu jalankan simulasi untuk melihat perbedaannya jika kata sandi diketahui orang lain.</p>
+  <div class="card">
+    <div class="sw"><strong>Status 2FA:</strong>
+      <button id="f-off" aria-pressed="true">Mati</button>
+      <button id="f-on" aria-pressed="false">Aktif</button></div>
+    <div class="fb show w" id="fstatus">2FA MATI: akun hanya mengandalkan kata sandi. Jika kata sandi diketahui orang lain, akun lebih mudah diambil alih.</div>
+    <div class="flow">
+      <div class="step" id="s1">1. Orang lain mengetahui kata sandimu.</div>
+      <div class="step" id="s2">2. Orang tersebut mencoba masuk ke akunmu.</div>
+      <div class="step" id="s3">3. Sistem memeriksa apakah 2FA aktif.</div>
+    </div>
+    <button class="b main" id="atk">Jalankan simulasi</button>
+    <div class="fb" id="atkfb"></div>
+  </div>
+  <div class="card">
+    <h3>Ingat</h3>
+    <p>Jika 2FA <strong>aktif</strong>, orang yang mengetahui kata sandi tetap membutuhkan bukti kedua. Jika 2FA <strong>mati</strong>, akun hanya mengandalkan kata sandi. Aktifkan 2FA pada akun penting dan jangan pernah membagikan kode verifikasi kepada siapa pun.</p>
+  </div>
+</section>
+
+<!-- E -->
+<section class="tab" id="e">
+  <h2>Kuis akhir</h2>
+  <p class="mute">Sepuluh pertanyaan. Pilih satu jawaban, lalu baca pembahasannya.</p>
+  <div id="qz"></div>
+  <div class="card"><div class="score" id="qs" aria-live="polite">Skor: 0 dari 10</div>
+    <button class="b" id="qr">Ulangi kuis</button></div>
+</section>
+</div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+$$("nav button").forEach(function(b){b.addEventListener("click",function(){
+  $$("nav button").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+  $$("section.tab").forEach(function(s){s.classList.toggle("on",s.id===b.getAttribute("data-t"))});
+  window.scrollTo(0,0)})});
+
+$$(".acc").forEach(function(a){a.addEventListener("click",function(){
+  var c=a.parentNode,o=c.classList.toggle("open");
+  a.setAttribute("aria-expanded",o);a.lastChild.textContent=o?"\u2212":"+"})});
+
+/* uji sandi */
+var common=["12345678","123456789","password","qwerty123","admin123","11111111","abcd1234","12345","123456","qwerty","iloveyou","sayang123","indonesia","bismillah"];
+function rate(p){
+  if(!p)return null;
+  var cs=0;if(/[a-z]/.test(p))cs+=26;if(/[A-Z]/.test(p))cs+=26;if(/[0-9]/.test(p))cs+=10;if(/[^A-Za-z0-9]/.test(p))cs+=32;
+  var bits=p.length*Math.log(cs)/Math.LN2,notes=[];
+  if(common.indexOf(p.toLowerCase())>-1){return{bits:5,n:["Sandi ini ada di daftar sandi paling umum."]}}
+  if(/^(.)\1+$/.test(p)){bits=Math.min(bits,10);notes.push("Karakter berulang mudah ditebak.")}
+  if(/(0123|1234|2345|3456|abcd|qwer)/i.test(p)){bits-=12;notes.push("Urutan angka atau huruf mudah ditebak.")}
+  if(/(19|20)\d\d$/.test(p)||/\d{4,}$/.test(p)){bits-=8;notes.push("Tahun atau deretan angka di akhir sering ditebak lebih dulu.")}
+  if(p.length<12)notes.push("Tambahkan panjang: 12 karakter atau lebih lebih aman.");
+  if(/^[a-z]+$/i.test(p))notes.push("Campurkan beberapa kata acak atau variasi karakter.");
+  return{bits:Math.max(bits,3),n:notes};
+}
+function showPw(v){
+  var r=rate(v),bar=$("#pwb"),l=$("#pwl"),t=$("#pwt");
+  if(!r){bar.style.width="0";l.textContent="Belum ada isian.";t.textContent="";return}
+  var lv=r.bits<28?["Sangat lemah","var(--bad)"]:r.bits<40?["Lemah","var(--bad)"]:r.bits<60?["Cukup","#d68a00"]:r.bits<80?["Kuat","var(--ok)"]:["Sangat kuat","var(--ok)"];
+  bar.style.width=Math.min(100,Math.round(r.bits/90*100))+"%";bar.style.background=lv[1];
+  l.textContent="Kekuatan: "+lv[0];t.textContent=r.n.join(" ");
+}
+$("#pw").addEventListener("input",function(e){showPw(e.target.value)});
+$$("[data-s]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-s");$("#pw").value=v;showPw(v)})});
+
+/* pilah data */
+var items=[
+["Hobi dan makanan favorit","boleh","Aman dibagikan umum, selama tidak mengungkap data lain."],
+["Nama panggilan","boleh","Umumnya aman, tetapi jangan digabung dengan data lain yang bisa melacakmu."],
+["Nama sekolah","hati","Boleh dibagikan terbatas ke orang yang kamu kenal. Dipadukan dengan seragam dan jam pulang, orang asing bisa melacakmu."],
+["Nomor HP","hati","Bagikan hanya ke orang tepercaya. Nomor yang tersebar bisa dipakai untuk penipuan dan spam."],
+["Alamat rumah lengkap","rahasia","Alamat lengkap tidak perlu terpampang di ruang publik. Berisiko bagi keselamatanmu."],
+["Kode OTP","rahasia","OTP hanya untukmu dan berlaku sekali. Tidak boleh diberikan ke siapa pun, termasuk yang mengaku petugas."],
+["Nomor induk kependudukan (NIK)","rahasia","NIK dipakai untuk pendaftaran dan pinjaman. Jika bocor, identitasmu bisa disalahgunakan."],
+["Kata sandi","rahasia","Kata sandi tidak boleh dibagikan, bahkan kepada teman dekat."]];
+var lab={boleh:"Boleh dibagikan",hati:"Hati-hati",rahasia:"Rahasia"},done={};
+var dl=$("#dl");
+items.forEach(function(it,i){
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<h3></h3><div class="row"></div><div class="fb"></div>';
+  $("h3",c).textContent=it[0];
+  ["boleh","hati","rahasia"].forEach(function(k){
+    var b=document.createElement("button");b.className="b";b.textContent=lab[k];
+    b.addEventListener("click",function(){
+      $$(".b",c).forEach(function(x){x.classList.toggle("on",x===b)});
+      var ok=k===it[1],f=$(".fb",c);done[i]=ok;
+      f.className="fb show "+(ok?"ok":"no");
+      f.textContent=(ok?"Tepat. ":"Belum tepat, jawaban yang lebih sesuai: "+lab[it[1]]+". ")+it[2];
+      var n=0;for(var j in done)if(done[j])n++;
+      $("#ds").textContent="Jawaban tepat: "+n+" dari "+items.length;
+    });
+    $(".row",c).appendChild(b)});
+  dl.appendChild(c)});
+
+/* 2FA */
+var f2=false;
+function setF(v){
+  f2=v;
+  $("#f-on").setAttribute("aria-pressed",v);
+  $("#f-off").setAttribute("aria-pressed",!v);
+  $("#fstatus").className="fb show "+(v?"ok":"w");
+  $("#fstatus").textContent=v
+    ?"2FA AKTIF: setelah kata sandi, sistem meminta bukti kedua. Kata sandi yang bocor saja belum cukup untuk masuk."
+    :"2FA MATI: akun hanya mengandalkan kata sandi. Jika kata sandi diketahui orang lain, akun lebih mudah diambil alih.";
+  resetFlow()
+}
+function resetFlow(){
+  ["s1","s2","s3"].forEach(function(i){$("#"+i).className="step"});
+  $("#s3").textContent="3. Sistem memeriksa apakah 2FA aktif.";
+  $("#atkfb").className="fb"
+}
+$("#f-on").addEventListener("click",function(){setF(true)});
+$("#f-off").addEventListener("click",function(){setF(false)});
+$("#atk").addEventListener("click",function(){
+  resetFlow();
+  $("#s1").classList.add("hit");$("#s2").classList.add("hit");
+  var fb=$("#atkfb"),s3=$("#s3");
+  if(f2){s3.textContent="3. Sistem meminta kode dari perangkat pemilik akun. Penyerang tidak memilikinya.";s3.classList.add("stop");
+    fb.className="fb show ok";fb.textContent="Upaya masuk tertahan karena sistem meminta bukti kedua yang tidak dimiliki orang tersebut. 2FA menambah lapisan perlindungan, tetapi pemilik akun tetap perlu menjaga kata sandi dan kode verifikasi."}
+  else{s3.textContent="3. Tidak ada faktor kedua. Login langsung berhasil.";s3.classList.add("pass");
+    fb.className="fb show no";fb.textContent="Dalam simulasi ini, akun dapat dimasuki karena tidak ada pemeriksaan kedua. Karena itu, aktifkan 2FA pada akun penting dan segera ganti kata sandi jika diduga bocor."}
+});
+
+/* kuis */
+var Q=[
+["Kamu menerima SMS bank yang menyuruh memasukkan OTP agar akun tidak diblokir. Apa tindakan terbaik?",["Segera masukkan OTP agar akun aman","Abaikan, lalu hubungi bank lewat kanal resmi","Teruskan SMS ke teman untuk ditanyakan"],1,"Bank tidak pernah meminta OTP. Verifikasi lewat aplikasi atau kontak resmi."],
+["Mana kata sandi yang paling kuat?",["andi2009","P@ssw0rd","kopi-susu-senja-bandung-7"],2,"Panjang dan acak lebih penting daripada sekadar mengganti huruf dengan simbol."],
+["Apa fungsi utama 2FA?",["Mempercepat login","Menambah lapisan pengaman jika sandi bocor","Menghapus virus"],1,"2FA meminta bukti kedua selain kata sandi."],
+["Seseorang memakai nomor baru, mengaku orang tuamu, dan meminta transfer pulsa mendesak. Ini termasuk…",["Rekayasa sosial","Malware","Pembaruan sistem"],0,"Pelaku memanipulasi psikologi korban dengan menyamar dan menekan."],
+["Data mana yang paling berbahaya jika dibagikan di media sosial?",["Hobi","Foto KTP atau kartu pelajar","Makanan favorit"],1,"Dokumen identitas dapat dipakai untuk penipuan dan pemalsuan identitas."],
+["Apa yang dimaksud dengan keamanan digital?",["Upaya melindungi akun, perangkat, dan data saat menggunakan teknologi","Cara mempercepat koneksi internet","Cara membuat akun media sosial menjadi terkenal"],0,"Keamanan digital melindungi akun, perangkat, jaringan, dan data dari akses atau penyalahgunaan tanpa izin."],
+["Kamu menerima tautan hadiah dari nomor tidak dikenal dan diminta memasukkan kata sandi. Apa yang sebaiknya dilakukan?",["Membuka tautan dan mengisi data","Meneruskan tautan ke semua teman","Tidak membuka tautan dan memeriksa informasi melalui sumber resmi"],2,"Tautan yang meminta kata sandi atau data pribadi bisa menjadi upaya phishing. Periksa melalui kanal resmi."],
+["Apa itu malware?",["Perangkat lunak berbahaya yang dapat merusak atau mencuri data","Aplikasi untuk mengatur jadwal","Fitur untuk memperkuat kata sandi"],0,"Malware adalah perangkat lunak berbahaya, misalnya virus atau spyware, yang dapat mengganggu perangkat atau mengambil data."],
+["Mengapa kita sebaiknya menggunakan kata sandi yang berbeda untuk setiap akun?",["Agar mudah ditebak","Agar jika satu kata sandi bocor, akun lain tidak otomatis ikut terancam","Agar semua akun bisa dibuka tanpa verifikasi"],1,"Kata sandi yang berbeda membatasi dampak jika salah satu akun mengalami kebocoran."],
+["Apa yang harus dilakukan jika menerima kode OTP padahal kamu tidak sedang masuk ke akun?",["Memberikan kode kepada orang yang menghubungi","Mengabaikannya, tidak membagikan kode, dan memeriksa keamanan akun","Mengunggah kode ke media sosial"],1,"Jangan pernah membagikan OTP. Periksa aktivitas akun melalui aplikasi atau situs resmi dan ubah kata sandi jika diperlukan."]];
+var qd={};
+function build(){
+  var z=$("#qz");z.innerHTML="";qd={};$("#qs").textContent="Skor: 0 dari "+Q.length;
+  Q.forEach(function(q,i){
+    var c=document.createElement("div");c.className="card";
+    c.innerHTML='<h3></h3><div class="row" style="flex-direction:column"></div><div class="fb"></div>';
+    $("h3",c).textContent=(i+1)+". "+q[0];
+    q[1].forEach(function(o,j){
+      var b=document.createElement("button");b.className="b";b.style.textAlign="left";b.textContent=o;
+      b.addEventListener("click",function(){
+        if(qd[i]!==undefined)return;
+        var ok=j===q[2];qd[i]=ok;
+        b.classList.add("on");
+        var f=$(".fb",c);f.className="fb show "+(ok?"ok":"no");
+        f.textContent=(ok?"Tepat. ":"Belum tepat. Jawaban: "+q[1][q[2]]+". ")+q[3];
+        var n=0;for(var k in qd)if(qd[k])n++;
+        var t="Skor: "+n+" dari "+Q.length;
+        if(Object.keys(qd).length===Q.length)t+=n===Q.length?". Luar biasa!":n>=3?". Bagus, ulangi bagian yang masih keliru.":". Pelajari lagi kegiatan di tab sebelumnya, lalu coba lagi.";
+        $("#qs").textContent=t});
+      $(".row",c).appendChild(b)});
+    z.appendChild(c)});
+}
+build();$("#qr").addEventListener("click",build);
+})();
+</script>
+<script>
+(function(){
+function ic(t,c){var s=document.createElement('span');s.className='ic '+(c||'');s.textContent=t;s.setAttribute('aria-hidden','true');return s}
+function all(q){return document.querySelectorAll(q)}
+function add(q,list,c){all(q).forEach(function(el,i){var s=ic(list[i%list.length],c);s.style.animationDelay=(i*.2)+'s';el.prepend(s)})}
+add('nav button',['🚨','🔑','🗂️','📱','🏆']);
+add('.acc .t',['🎣','🦠','🎭','🔓'],'big');
+add('#dl h3',['🎨','😊','🏫','📞','🏠','💬','🪪','🔑'],'big');
+add('section h2',['🛡️','💪','🔍','🔐','🎯'],'big');
+var h=document.querySelector('h1'),box=document.createElement('div'),row=document.createElement('div');
+box.className='hero';row.className='icons';
+['🛡️','🔒','💻','📱','🔑'].forEach(function(t,i){var s=ic(t);s.style.animationDelay=(i*.3)+'s';row.appendChild(s)});
+var p=h.nextElementSibling;h.before(box);box.append(row,h,p);
+})();
+</script>
+<script>
+document.getElementById('start').addEventListener('click',function(){
+document.getElementById('cover').hidden=true;document.getElementById('isi').hidden=false;window.scrollTo(0,0)});
+</script>
+</body>
+</html>
